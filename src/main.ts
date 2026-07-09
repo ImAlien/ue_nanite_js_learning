@@ -9,7 +9,7 @@ import { Stats, fmtCount } from "./ui/stats";
 
 // 场景规模(可调):细分级别越高单体越精细;gridN 越大实例越多。
 const SUBDIV = 5;      // icosphere/rock 细分级别(sub5 ≈ 20480 三角/资产)
-const GRID_N = 72;     // 实例网格边长(72² = 5184 个实例)
+const GRID_N = 100;    // 实例网格边长(100² = 10000 个实例)
 const SPACING = 14;    // 实例间距
 const MAX_RENDER_W = 1600; // 软件光栅化开销随像素增长,限制分辨率
 
@@ -65,8 +65,9 @@ async function main() {
   const stats = new Stats();
 
   // UI 绑定
-  const opts: RenderOptions = { viewMode: 0, lodError: 2, freezeCull: false, coneCull: true, occlusion: true };
+  const opts: RenderOptions = { viewMode: 0, lodError: 2, freezeCull: false, coneCull: true, occlusion: true, nanite: true };
   const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  $("nanite").addEventListener("change", (e) => (opts.nanite = (e.target as HTMLInputElement).checked));
   $("viewMode").addEventListener("change", (e) => (opts.viewMode = +(e.target as HTMLSelectElement).value));
   $("lodError").addEventListener("input", (e) => (opts.lodError = +(e.target as HTMLInputElement).value));
   $("freezeCull").addEventListener("change", (e) => (opts.freezeCull = (e.target as HTMLInputElement).checked));
@@ -102,6 +103,7 @@ async function main() {
 
     const s = renderer.stats();
     stats.tick(dt);
+    stats.set("模式", opts.nanite ? "Nanite" : "暴力基线");
     stats.set("实例", fmtCount(scene.instanceCount));
     stats.set("场景三角", fmtCount(sceneLod0) + " (LOD0全量)");
     stats.set("可见簇", fmtCount(s.visibleClusters));

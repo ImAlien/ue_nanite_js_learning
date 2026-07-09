@@ -9,9 +9,10 @@ struct Frame {
   hzbInfo   : vec4<f32>,               // hzbW, hzbH, mipCount, enableOcclusion
 };
 
-// flags 位:bit0 = 冻结剔除(此帧不重建可见列表), bit1 = 法线锥剔除开
+// flags 位:bit0 = 冻结剔除, bit1 = 法线锥剔除, bit2 = 关闭 Nanite(暴力基线)
 const FLAG_FREEZE : u32 = 1u;
 const FLAG_CONECULL : u32 = 2u;
+const FLAG_NANITE_OFF : u32 = 4u;
 
 struct Cluster {
   a            : vec4<u32>,   // vertexOffset, triOffset, triCount, lodLevel

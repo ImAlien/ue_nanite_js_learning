@@ -59,7 +59,20 @@ fn occluded(worldCenter: vec3<f32>, worldRadius: f32) -> bool {
   return sphereMinDepth > maxD;
 }
 
+fn emit(instIdx: u32, clIdx: u32, triCount: u32) {
+  let slot = atomicAdd(&counter.visible, 1u);
+  visibleOut[slot] = VisibleCluster(instIdx, clIdx);
+  atomicAdd(&counter.rasterTris, triCount);
+}
+
 fn processCluster(instance: Instance, cl: Cluster, instIdx: u32, clIdx: u32) {
+  // 暴力基线:关闭 Nanite → 只画最精细的 LOD0,且不做逐簇 LOD/剔除。
+  // (实例级视锥+遮挡剔除仍在 cs_cull 里生效,避免整场景软件光栅化卡死)
+  if ((frame.params.z & FLAG_NANITE_OFF) != 0u) {
+    if (cl.a.w == 0u) { emit(instIdx, clIdx, cl.a.z); }
+    return;
+  }
+
   let scale = instance.xform.w;
 
   // DAG 误差投影(用各自 bounds)
@@ -87,9 +100,7 @@ fn processCluster(instance: Instance, cl: Cluster, instIdx: u32, clIdx: u32) {
 
   if (occluded(cW, cR)) { return; }
 
-  let slot = atomicAdd(&counter.visible, 1u);
-  visibleOut[slot] = VisibleCluster(instIdx, clIdx);
-  atomicAdd(&counter.rasterTris, cl.a.z);
+  emit(instIdx, clIdx, cl.a.z);
 }
 
 var<workgroup> instVisible : u32;

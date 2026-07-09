@@ -1,16 +1,17 @@
 浏览器: C:/Program Files/Google/Chrome/Application/chrome.exe
 静态服务器 http://localhost:4319
-[page] error Failed to load resource: the server responded with a status of 404 (Not Found)
 [page] warn The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127
+[page] error Failed to load resource: the server responded with a status of 404 (Not Found)
 === ADAPTER === adapter ok
-[page] log [Nanite] assets=3 instances=5184 clusters=3032 clusterInstances=5.32M build=626ms lodLevels=5/5/5
+[page] log [Nanite] assets=3 instances=10000 clusters=3032 clusterInstances=10.26M build=615ms lodLevels=5/5/5
 === STATS PANEL ===
-FPS        56.4
-实例         5.2K
-场景三角       106.17M (LOD0全量)
-可见簇        51.2K
-光栅三角       3.76M
-加速比        28×
+FPS        60.0
+模式         Nanite
+实例         10.0K
+场景三角       204.80M (LOD0全量)
+可见簇        84.6K
+光栅三角       6.37M
+加速比        32×
 分辨率        1280×720
-构建         626ms
+构建         615ms
 截图 scripts/smoketest.png

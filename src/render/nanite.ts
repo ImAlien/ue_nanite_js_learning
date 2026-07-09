@@ -17,6 +17,7 @@ export interface RenderOptions {
   freezeCull: boolean;
   coneCull: boolean;
   occlusion: boolean;
+  nanite: boolean; // false = 暴力基线(全 LOD0、无逐簇 LOD/剔除)
 }
 
 export interface RenderStats {
@@ -223,7 +224,7 @@ export class NaniteRenderer {
     f[44] = this.width; f[45] = this.height; f[46] = opts.lodError; f[47] = projScale;
     u[48] = this.scene.instanceCount;
     u[49] = opts.viewMode;
-    u[50] = (opts.freezeCull ? 1 : 0) | (opts.coneCull ? 2 : 0);
+    u[50] = (opts.freezeCull ? 1 : 0) | (opts.coneCull ? 2 : 0) | (opts.nanite ? 0 : 4);
     u[51] = 0;
     f[52] = this.width; f[53] = this.height; f[54] = this.hzbMips;
     // 首帧禁用遮挡(HZB 未就绪);冻结剔除时也禁用(避免用错帧的 HZB);受 UI 开关控制

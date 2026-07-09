@@ -42,6 +42,10 @@
     <div id="stats">加载中…</div>
     <div id="controls">
       <h3>NANITE 调试</h3>
+      <label style="font-weight:bold;color:#aab4ff;">启用 Nanite
+        <input id="nanite" type="checkbox" checked />
+      </label>
+      <div class="hint" style="margin:2px 0 8px;">关闭 = 暴力基线(全 LOD0、无逐簇剔除),对比三角数与帧率</div>
       <label>可视化
         <select id="viewMode">
           <option value="0">着色 (Lit)</option>
