@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebGPU Nanite 复现</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #05060a; }
+      #gpu-canvas { width: 100vw; height: 100vh; display: block; }
+
+      #stats {
+        position: fixed; top: 10px; left: 10px;
+        font: 12px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace;
+        color: #d8dcff; background: rgba(14, 16, 40, 0.72);
+        padding: 10px 12px; border-radius: 8px;
+        border: 1px solid rgba(120, 130, 255, 0.25);
+        white-space: pre; pointer-events: none; min-width: 240px;
+        backdrop-filter: blur(4px);
+      }
+      #controls {
+        position: fixed; top: 10px; right: 10px;
+        font: 12px/1.5 ui-monospace, monospace; color: #d8dcff;
+        background: rgba(14, 16, 40, 0.72); padding: 10px 12px;
+        border-radius: 8px; border: 1px solid rgba(120, 130, 255, 0.25);
+        backdrop-filter: blur(4px); width: 230px;
+      }
+      #controls label { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 4px 0; }
+      #controls select, #controls input { accent-color: #6f7bff; }
+      #controls h3 { font-size: 12px; margin-bottom: 6px; color: #9aa6ff; letter-spacing: .5px; }
+      #controls .hint { color: #7a82b8; font-size: 11px; margin-top: 8px; }
+      #error {
+        position: fixed; inset: 0; display: none; place-content: center; text-align: center;
+        font: 14px/1.6 ui-monospace, monospace; color: #ff9aa2;
+        background: #05060a; padding: 40px; white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="gpu-canvas"></canvas>
+    <div id="stats">加载中…</div>
+    <div id="controls">
+      <h3>NANITE 调试</h3>
+      <label>可视化
+        <select id="viewMode">
+          <option value="0">着色 (Lit)</option>
+          <option value="1">簇 ID</option>
+          <option value="2">LOD 层级</option>
+          <option value="3">三角密度热力</option>
+          <option value="4">法线</option>
+          <option value="5">深度</option>
+        </select>
+      </label>
+      <label>LOD 误差(像素)
+        <input id="lodError" type="range" min="0.5" max="8" step="0.5" value="2" />
+      </label>
+      <label>冻结剔除
+        <input id="freezeCull" type="checkbox" />
+      </label>
+      <label>遮挡剔除 (HZB)
+        <input id="occlusion" type="checkbox" checked />
+      </label>
+      <label>法线锥背面剔除
+        <input id="coneCull" type="checkbox" checked />
+      </label>
+      <div class="hint">WASD 移动 · 鼠标拖拽转向 · Shift 加速 · QE 升降</div>
+    </div>
+    <div id="error"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
